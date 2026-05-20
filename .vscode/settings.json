@@ -1,0 +1,9 @@
+{
+  "cmake.generator": "Ninja",
+  "cmake.modifyLists.addNewSourceFiles": "no",
+  "editor.insertSpaces": true,
+  "editor.tabSize": 2,
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "testMate.cpp.test.executables": "${workspaceFolder}/build/**/*test*",
+  "testMate.cpp.log.logpanel": true
+}
