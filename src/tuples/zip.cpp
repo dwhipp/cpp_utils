@@ -4,6 +4,7 @@ module;
 
 export module dwhipp.cpp_utils.tuples:zip;
 
+import :concepts;
 import :map_reduce;
 import :sort;
 import :contains;
@@ -19,18 +20,12 @@ template <auto Equivalent, typename Reference, auto Zero> struct ZipConfig {
 
 struct NoValue {};
 
-template <typename T>
-concept IsPairLike = requires {
-  { std::get<0>(std::declval<T>()) };
-  { std::get<1>(std::declval<T>()) };
-};
-
-template <typename Config, typename Previous, IsPairLike... Accumulated>
+template <typename Config, typename Previous, PairLike... Accumulated>
 struct Reduce {
   const std::tuple<Accumulated...> accumulated;
   const Previous previous;
 
-  template <IsPairLike... A> static constexpr auto Make(std::tuple<A...> pairs) {
+  template <PairLike... A> static constexpr auto Make(std::tuple<A...> pairs) {
     return Reduce<Config, NoValue, A...>{pairs};
   }
 
@@ -71,7 +66,7 @@ struct Reduce {
 };
 
 template <typename NewElem, typename Config, typename Previous,
-          IsPairLike... Accumulated>
+          PairLike... Accumulated>
 auto operator+(Reduce<Config, Previous, Accumulated...> reduce,
                NewElem elem) {
   return reduce.Merge(elem);

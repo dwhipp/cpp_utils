@@ -1,9 +1,11 @@
 export module dwhipp.cpp_utils.tuples;
 
+import :concepts;
 import :contains;
 import :flatten;
 import :index_of;
 import :map_reduce;
+import :partition;
 import :sort;
 import :truncate;
 import :visit_index;
@@ -23,6 +25,9 @@ namespace tuples {
 
   using ::tuples::map;
   // using ::tuples::reduce;
+
+  using ::tuples::partition;
+  using ::tuples::grep;
 
   using ::tuples::push_front;
   using ::tuples::push_back;
