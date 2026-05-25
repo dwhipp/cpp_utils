@@ -74,6 +74,8 @@ auto operator+(Reduce<Config, Previous, Accumulated...> reduce,
 
 export {
   template <auto LessThan, auto Zero, typename... T1s, typename... T2s>
+    requires PairwiseAlongSequence<LessThan, std::tuple<T1s...>> &&
+             PairwiseAlongSequence<LessThan, std::tuple<T2s...>>
   constexpr auto zip(std::tuple<T1s...> t1, std::tuple<T2s...> t2) {
     constexpr auto Equivalent = []<typename T1, typename T2>() {
       return !LessThan.template operator()<T1, T2>() &&

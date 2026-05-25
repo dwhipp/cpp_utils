@@ -14,7 +14,13 @@ constexpr bool contains_match(Pred pred, Tuple in) {
 }
 
 constexpr bool contains_value(auto value, auto tuple) {
-  auto predicate = [value](auto elem) { return elem == value; };
+  auto predicate = [value](auto elem) {
+    if constexpr (requires { {elem == value}; }) {
+      return elem == value;
+    } else {
+      return false;
+    }
+  };
   return contains_match(predicate, tuple);
 }
 
@@ -26,9 +32,8 @@ constexpr bool contains_type(Tuple in) {
 
 template <typename Type, auto Predicate, typename... Ts>
 constexpr bool contains_equivalent_type(std::tuple<Ts...> in) {
-  auto predicate = [](auto elem) { return Predicate.template operator()<Type, decltype(elem)>(); };
+  auto predicate = [](auto elem) { return Predicate.template operator()<decltype(elem), Type>(); };
   return contains_match(predicate, std::tuple<Ts...>{});
 }
-
 
 }
