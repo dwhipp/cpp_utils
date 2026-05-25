@@ -29,9 +29,9 @@ constexpr auto sorted_tuple_indices(TupleRef &&tuple) {
     };
 
     for (std::size_t i = 0; i + 1 < N; ++i) {
-      for (std::size_t j = i + 1; j < N; ++j) {
-        if (should_swap(indices[i], indices[j])) {
-          std::swap(indices[i], indices[j]);
+      for (std::size_t j = 0; j + i + 1 < N; ++j) {
+        if (should_swap(indices[j], indices[j + 1])) {
+          std::swap(indices[j], indices[j + 1]);
         }
       }
     }
