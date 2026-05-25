@@ -4,7 +4,8 @@ import :concepts;
 import :contains;
 import :flatten;
 import :index_of;
-import :map_reduce;
+import :map;
+import :reduce;
 import :partition;
 import :sort;
 import :truncate;
@@ -24,7 +25,10 @@ namespace tuples {
   using ::tuples::flatten;
 
   using ::tuples::map;
-  // using ::tuples::reduce;
+
+  using ::tuples::Associative;
+  using ::tuples::Monoid;
+  using ::tuples::reduce;
 
   using ::tuples::partition;
   using ::tuples::grep;

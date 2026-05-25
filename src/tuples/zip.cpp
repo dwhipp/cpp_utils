@@ -5,7 +5,7 @@ module;
 export module dwhipp.cpp_utils.tuples:zip;
 
 import :concepts;
-import :map_reduce;
+import :map;
 import :sort;
 import :contains;
 import :queue_ops;

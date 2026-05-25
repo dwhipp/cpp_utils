@@ -2,7 +2,8 @@ module;
 
 #include <tuple>
 
-export module dwhipp.cpp_utils.tuples:map_reduce;
+export module dwhipp.cpp_utils.tuples:reduce;
+import :map;
 
 export namespace tuples {
 
@@ -37,13 +38,6 @@ struct Monoid {
     }
   };
 };
-
-template <typename FunctionMap, typename Tuple>
-constexpr auto map(FunctionMap &&fmap, Tuple tuple) {
-  return std::apply(
-      [&fmap](auto... args) { return std::make_tuple(fmap(args)...); }, tuple);
-}
-
 
 template <typename Monoidal, typename... Ts>
 constexpr auto reduce(std::tuple<Ts...> tuple) {
